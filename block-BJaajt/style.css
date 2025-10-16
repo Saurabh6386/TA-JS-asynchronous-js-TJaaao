@@ -1,0 +1,118 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Overall page look */
+body {
+  background-color: #f0d8aa; /* light beige background */
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Header section */
+header {
+  width: 100%;
+  background-color: #000;
+  padding: 20px 0;
+  text-align: center;
+}
+
+header h1 {
+  color: #fff;
+  font-size: 2.2rem;
+  font-weight: bold;
+}
+
+/* Input box container */
+.container {
+  margin: 30px 0;
+}
+
+.container input {
+  padding: 10px 15px;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.container input:focus {
+  border-color: #000;
+}
+
+/* Main display section */
+.displaydata {
+  background-color: #f0d8aa;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.displaydata > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Avatar image (github.png placeholder) */
+.displaydata > div > img {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  object-fit: cover;
+}
+
+/* User name and nickname */
+.nickname {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.username {
+  font-size: 1rem;
+  color: #3b3b3b;
+  margin-bottom: 20px;
+}
+
+/* Followers and Followings list */
+ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+ul li p {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-right: 10px;
+}
+
+/* Avatar circles inside follower/following */
+ul li img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #3d1fef; /* purple border like in the image */
+  background-color: #3d1fef; /* purple background for placeholders */
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+ul li img:hover {
+  transform: scale(1.1);
+}

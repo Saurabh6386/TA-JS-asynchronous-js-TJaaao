@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cat Image Website</title>
+    <style>
+      /* Reset default browser styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* Center the whole app */
+      body {
+        background-color: #ffeecf;
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      /* Main container */
+      .container {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        text-align: center;
+        max-width: 400px;
+        width: 90%;
+      }
+
+      /* Title */
+      h1 {
+        color: #333;
+        margin-bottom: 20px;
+      }
+
+      /* Image styling */
+      .image-box {
+        margin-bottom: 20px;
+      }
+
+      .cat-image {
+        width: 100%;
+        max-height: 300px;
+        object-fit: cover;
+        border-radius: 12px;
+        transition: transform 0.3s ease;
+      }
+
+      .cat-image:hover {
+        transform: scale(1.03);
+      }
+
+      /* Button styling */
+      button {
+        background-color: #ff8c00;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+      }
+
+      button:hover {
+        background-color: #e67e00;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🐾 Random Cat Image 🐾</h1>
+      <div class="image-box">
+        <img
+          class="cat-image"
+          src="https://cdn2.thecatapi.com/images/MTY3ODIyMQ.jpg"
+          alt="Random Cat"
+        />
+      </div>
+      <button id="new-cat">Get New Cat</button>
+    </div>
+
+    <script>
+      const catImage = document.querySelector(".cat-image");
+      const button = document.getElementById("new-cat");
+
+      button.addEventListener("click", async () => {
+        const res = await fetch(
+          "https://api.thecatapi.com/v1/images/search?limit=1&size=full"
+        );
+        const data = await res.json();
+        catImage.src = data[0].url;
+      });
+    </script>
+  </body>
+</html>
